@@ -6,7 +6,7 @@
 
 > **Hyperparameter Playground** is an interactive, premium GenAI learning laboratory and visual sandbox designed to teach AI engineers and developers how LLM generation parameters (temperature, top-p, top-k, penalties, stop sequences, max tokens, and seeds) control model outputs.
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, and **Recharts**, this application features standard mathematical calculators, structured JSON schema validators, parallel multi-model "Tournament" dispatchers, and detailed client-side evaluation analytics.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn-inspired custom UI components**, and **Recharts**, this application features standard mathematical calculators, structured JSON schema validators, parallel multi-model "Tournament" dispatchers, and detailed client-side evaluation analytics.
 
 ---
 

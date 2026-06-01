@@ -22,7 +22,7 @@ export function getProviderForModel(model: string): ModelProvider {
   }
 
   // OpenAI models
-  if (m.startsWith('gpt-4o')) {
+  if (m.startsWith('gpt-')) {
     return openaiProvider;
   }
 

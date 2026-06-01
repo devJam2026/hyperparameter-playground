@@ -58,11 +58,11 @@ export default function ApiKeyModal() {
 
         <div className="flex items-center space-x-2.5 mb-4">
           <Shield className="h-5 w-5 text-indigo-400" />
-          <h2 className="text-base font-bold text-white">Client Key Configuration</h2>
+          <h2 className="text-base font-bold text-white">Optional API Key Overrides (Local-Only Demo)</h2>
         </div>
 
         <p className="text-xs text-slate-400 leading-relaxed mb-4">
-          To prevent personal API cost depletion, keys entered here are stored **locally in your browser** and never sent to any server except the direct generation proxy requests.
+          By default, this production sandbox utilizes secure server-side environment variables (e.g., <code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code>). For custom testing or local overrides, you may optionally supply personal keys below. These overrides are stored strictly in your {"browser's"} local storage.
         </p>
 
         <div className="space-y-4">
