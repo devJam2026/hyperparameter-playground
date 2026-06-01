@@ -1,34 +1,105 @@
+# ⚡ Hyperparameter Playground — Professional Portfolio Edition
+
 <p align="center">
   <img src="./public/logo.png" alt="DevJam Logo" width="160" />
 </p>
 
-# Hyperparameter Playground
+> **Hyperparameter Playground** is an interactive, premium GenAI learning laboratory and visual sandbox designed to teach AI engineers and developers how LLM generation parameters (temperature, top-p, top-k, penalties, stop sequences, max tokens, and seeds) control model outputs.
 
-> Hyperparameter Playground is an interactive LLM generation lab for understanding how temperature, top-p, top-k, penalties, max tokens, logits, softmax, and sampling affect AI output.
-
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, and **Recharts**, this application provides a highly polished visual simulator and sandbox to study Generative AI internals, from unnormalized logits to nucleus boundary prunings.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, and **Recharts**, this application features standard mathematical calculators, structured JSON schema validators, parallel multi-model "Tournament" dispatchers, and detailed client-side evaluation analytics.
 
 ---
 
-## ⚡ Core Features (Phases 1–4 Completed)
+## 🎨 Visual Preview & Gallery
 
-1. **Parameters Playground (MVP)**: Adjust Temperature, Top-p, and Max tokens. Generate and review token stats, latencies, and estimated costs in real-time.
-2. **Softmax Simulator Lab**: Interactive token/logit table displaying shifts between Original (T = 1.0) and temperature-scaled probability curves.
-3. **Advanced Controls & Penalties**: Complete support for Frequency Penalties, Presence Penalties, Random Seeds, and custom Stop Sequences with downloadable export reports (JSON, CSV, Markdown).
-4. **Token Filtering Visualizer**: Sequential pipeline stepper (Logits → Softmax → Temperature → Top-K → Top-P → Renormalize → Sample) with dynamically updated interval limits.
+````carousel
+![Playground Interface](./public/playground_mockup.png)
+<!-- slide -->
+![Softmax Lab Charts](./public/softmax_lab_mockup.png)
+<!-- slide -->
+![Linguistic Analytics Panel](./public/analytics_mockup.png)
+````
 
 ---
 
-## 🏗️ Folder Map
+## 🏗️ System Architecture & Data Flow
 
-- **[app/](./app)**: Main Router containing parameters playground, side-by-side comparers, and lab sandboxes.
-- **[components/](./components)**: Dynamic modular blocks (Sliders panels, Recharts probability diagrams, prompt configurations).
-- **[lib/](./lib)**: Math helpers (Softmax T->0 Argmax safety bounds), exporters (JSON/CSV/MD triggers), and provider adapters (Google Gemini REST, OpenAI, local Ollama).
-- **[docs/](./docs)**: Systems documentation:
-  - **[PRD & Requirements](./docs/requirement.md)**
-  - **[Systems Design & ADRs](./docs/architecture.md)**
-  - **[Interview-ready Learning Guide](./docs/learning-notes.md)**
-  - **[Foundation series roadmap](./docs/roadmap.md)**
+This diagram illustrates the comprehensive client-side data flow: from user prompt input, structured schema compilation, parallel REST proxy dispatching, through linguistic math evaluators, and local persistence.
+
+```mermaid
+flowchart TD
+    subgraph UI ["Client Presentation Layer"]
+        A[Playground Console /]
+        B[Softmax Lab /softmax-lab]
+        C[Sampling Lab /sampling-lab]
+        D[Multi-Model Tournament /compare]
+        E[Analytics Dashboard /analytics]
+    end
+
+    subgraph Config ["Structured output compiler (Phase 6)"]
+        F[Prompt Injection Wrapper]
+        G[JSON Schema Definitions]
+    end
+
+    subgraph Proxy ["Universal Routing Handler"]
+        H[API completions Router app/api/generate]
+        I[Mock Local Simulator]
+        J[Google Gemini API]
+        K[OpenAI API]
+        L[Ollama Local API]
+    end
+
+    subgraph Logic ["Linguistic Evaluator Math (Phase 5)"]
+        M[N-Gram Repetition math]
+        N[Lexical Diversity TTR]
+        O[Automated Readability Index]
+        P[JSON Schema Validator]
+    end
+
+    subgraph Storage ["Browser storage Persistence"]
+        Q[LocalStorage DB lib/storage.ts]
+    end
+
+    %% Flow connections
+    A -->|1. Type Prompt| F
+    G -->|2. Inject JSON Directives| F
+    F -->|3. POST payload| H
+    D -->|Concurrent Requests| H
+    
+    H -->|Route API Key| I
+    H -->|Route API Key| J
+    H -->|Route API Key| K
+    H -->|Route API Key| L
+
+    I -->|4. Raw Text Response| M
+    J -->|4. Raw Text Response| M
+    K -->|4. Raw Text Response| M
+    L -->|4. Raw Text Response| M
+
+    M -->|Repetition Score| Q
+    N -->|Diversity Score| Q
+    O -->|ARI Grade Level| Q
+    P -->|Schema Compliance ticks| Q
+
+    Q -->|Load History Graphs| E
+    Q -->|Display Tabs| A
+```
+
+---
+
+## ⚡ Portfolio Features (Phases 1–8 Completed)
+
+1. **Parameters Playground (Phases 1–3)**: Tune Temperature, Top-P (Nucleus), Frequency Penalties, Presence Penalties, Random Seeds, and Stop Sequences. Analyze outputs, token logs, latencies, and costs in real-time.
+2. **Linguistic Quality Evaluator (Phase 5)**: Client-side mathematical analysis of completed texts:
+   - **Lexical Diversity**: Vocabulary Type-Token Ratio richness.
+   - **Repetition Rate**: Consecutive 2-gram/3-gram looping frequency.
+   - **Automated Readability Index**: Computes sentence length and syllable grade boundaries.
+3. **Structured JSON Output Validator (Phase 6)**: Toggles for forcing JSON format, predefined schemas (Product Review, User Profile, Entity Classifier), or custom CSV variables, providing a properties grid and compliance rate metrics.
+4. **Parallel Multi-Model Tournament (Phase 7)**: Concurrent async generation panel where a single prompt is dispatched to OpenAI, Gemini, and Mock systems at once, displaying responses in real-time side-by-side.
+5. **Interactive Softmax & Sampling Labs (Phases 2 & 4)**: 
+   - **Softmax Lab**: Adjust Temperature and watch Recharts curves dynamically uniform or narrow.
+   - **Sampling Lab**: Stepper diagram (Logits → Softmax → Temperature → Top-K → Top-P → Sample Token) showing boundary cutoffs.
+6. **Analytics Console (Phase 5)**: High-fidelity dashboards tracking aggregate costs, model latency speeds over Recharts, and historic run logs.
 
 ---
 
@@ -40,19 +111,32 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/
 npm install
 ```
 
-### 2. Configure Environment (Optional)
-Copy `.env.example` to `.env.local` and add your keys to call live models. Alternatively, leave blank to use the **Mock Local Simulator** free out-of-the-box!
+### 2. Configure Environment
+Copy `.env.example` to `.env.local` and add your API keys to call live models. Alternatively, leave blank to use the **Mock Local Simulator** free of charge!
 ```bash
 # Add keys to .env.local
 GEMINI_API_KEY="your-gemini-key"
 OPENAI_API_KEY="your-openai-key"
 ```
 
-### 3. Start Server
+### 3. Start Dev Server
 ```bash
 npm run dev
 ```
 Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+---
+
+## 🏗️ Folder Map
+
+- **[app/](./app)**: Pages Router for parameter sandbox, side-by-side comparers, analytics dashboard, and lab sandboxes.
+- **[components/](./components)**: Dynamic custom modular panels (sliders, Recharts diagrams, schema configs, output metrics).
+- **[lib/](./lib)**: Math helpers (Softmax T->0 Argmax bounds, Token Sampler, Linguistic Evaluator), exporters (JSON/CSV/MD triggers), and REST adapters.
+- **[docs/](./docs)**: Systems documentation:
+  - **[PRD & Requirements](./docs/requirement.md)**
+  - **[Systems Design & ADRs](./docs/architecture.md)**
+  - **[Interview-ready Learning Guide](./docs/learning-notes.md)**
+  - **[Foundation series roadmap](./docs/roadmap.md)**
 
 ---
 

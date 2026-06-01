@@ -45,25 +45,46 @@ When temperature increases, the model's logits become flatter, allowing lower-pr
 
     // Apply temperature entropy simulations (mock typos, chaos, or repetitive loops if temperature is high or low)
     if (temperature > 1.4) {
-      // Simulate extreme temperature hallucinations/entropy
       responseText = responseText.replace(/e/g, '3').replace(/a/g, '@').replace(/\b\w+\b/g, (word) => {
         return Math.random() > 0.85 ? `${word}-HALUCINATION!` : word;
       });
       responseText += ` [Warning: Temperature is very high (${temperature}). Output shows high entropy, simulated tokens are scattering!]`;
     } else if (temperature < 0.15) {
-      // Simulate highly repetitive, dry robotic output
       responseText = `Deterministic output (T = ${temperature}). ` + responseText.slice(0, 150) + "... repeating: the model is highly focused. the model is highly focused. the model is highly focused.";
     }
 
-    // Truncate based on maxTokens limit (approx 4 chars per token)
-    const maxChars = maxTokens * 4;
+    // Distinguish model signatures (Phase 7 support)
+    const isLlama = model.toLowerCase().includes('llama');
+    
+    // 1. Simulate distinct tokenization ratios (OpenAI: ~4.0 chars/token; Llama: ~3.6 chars/token)
+    const charToTokenRatio = isLlama ? 3.6 : 4.0;
+
+    // Truncate based on maxTokens limit
+    const maxChars = Math.round(maxTokens * charToTokenRatio);
     if (responseText.length > maxChars) {
       responseText = responseText.substring(0, maxChars) + '... [Truncated by max_tokens]';
     }
 
-    // Calculate mock token counts
-    const inputTokens = Math.round(prompt.length / 4) + (systemPrompt ? Math.round(systemPrompt.length / 4) : 0) + 10;
-    const outputTokens = Math.round(responseText.length / 4);
+    // Prefix with clear mock signature tags
+    if (isLlama) {
+      responseText = `[Llama-3.1-8B-Simulated] ${responseText}`;
+    } else {
+      responseText = `[GPT-4.1-Mini-Simulated] ${responseText}`;
+    }
+
+    // 2. Calculate differentiated token counts
+    const inputTokens = Math.round(prompt.length / charToTokenRatio) + (systemPrompt ? Math.round(systemPrompt.length / charToTokenRatio) : 0) + 10;
+    const outputTokens = Math.round(responseText.length / charToTokenRatio);
+
+    // 3. Simulate distinct billing cost models for analytics (Phase 5 cost displays)
+    let costEstimate = 0;
+    if (model.includes('gpt-')) {
+      // simulated cheap GPT-4o-mini rates: $0.15 per 1M input, $0.60 per 1M output
+      costEstimate = (inputTokens * 0.00000015) + (outputTokens * 0.00000060);
+    } else if (model.includes('llama-')) {
+      // simulated open-source local model: 100% cost-free!
+      costEstimate = 0;
+    }
 
     return {
       output: responseText,
@@ -74,8 +95,8 @@ When temperature increases, the model's logits become flatter, allowing lower-pr
       },
       latencyMs,
       modelUsed: model,
-      providerUsed: 'Mock Simulator',
-      costEstimate: 0, // Mock is free
+      providerUsed: isLlama ? 'Mock Llama Simulator' : 'Mock GPT Simulator',
+      costEstimate,
     };
   }
 }

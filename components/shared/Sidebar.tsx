@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SlidersHorizontal, Cpu, Layers, Columns, BookOpen, ChevronRight } from 'lucide-react';
+import { SlidersHorizontal, Cpu, Layers, Columns, BookOpen, ChevronRight, BarChart3 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -34,10 +34,16 @@ export default function Sidebar() {
       description: 'Side-by-side run test',
     },
     {
+      name: 'Analytics',
+      path: '/analytics',
+      icon: BarChart3,
+      description: 'Linguistic evaluations',
+    },
+    {
       name: 'Learning Hub',
       path: '/learning',
       icon: BookOpen,
-      description: 'Interview prep prep',
+      description: 'Interview prep',
     },
   ];
 
@@ -90,8 +96,6 @@ export default function Sidebar() {
           })}
         </nav>
       </div>
-
-
     </aside>
   );
 }
