@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Terminal, MessageSquare, ListFilter, HelpCircle, FileJson, ChevronDown, ChevronUp } from 'lucide-react';
 import { promptPresets, PromptPreset } from '../../data/promptPresets';
-import { jsonSchemas, JsonSchemaTemplate } from '../../data/jsonSchemas';
+import { jsonSchemas } from '../../data/jsonSchemas';
 
 interface PromptInputProps {
   prompt: string;

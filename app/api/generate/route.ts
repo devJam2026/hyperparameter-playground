@@ -72,10 +72,10 @@ export async function POST(request: Request) {
     const response = await generateCompletion(generateInput);
 
     return NextResponse.json(response);
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error inside /api/generate route:', error);
     return NextResponse.json(
-      { error: error.message || 'An unexpected error occurred during generation.' },
+      { error: error instanceof Error ? error.message : 'An unexpected error occurred during generation.' },
       { status: 500 }
     );
   }

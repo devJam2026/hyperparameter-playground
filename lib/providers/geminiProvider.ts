@@ -27,7 +27,21 @@ export class GeminiProvider implements ModelProvider {
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${officialModel}:generateContent?key=${apiKey}`;
 
-    const reqBody: any = {
+    const reqBody: {
+      contents: { role: string; parts: { text: string }[] }[];
+      generationConfig: {
+        temperature: number;
+        topP: number;
+        maxOutputTokens: number;
+        topK?: number;
+        frequencyPenalty?: number;
+        presencePenalty?: number;
+        stopSequences?: string[];
+      };
+      systemInstruction?: {
+        parts: { text: string }[];
+      };
+    } = {
       contents: [
         {
           role: 'user',
@@ -117,7 +131,7 @@ export class GeminiProvider implements ModelProvider {
         providerUsed: 'Google Gemini',
         costEstimate: Number(costEstimate.toFixed(6)),
       };
-    } catch (error: any) {
+    } catch (error) {
       console.error('Gemini generate call encountered an error:', error);
       throw error;
     }

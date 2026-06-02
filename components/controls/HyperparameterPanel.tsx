@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Sliders, HelpCircle, RefreshCw, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { Hyperparameters } from '../../types/hyperparameters';
-import { experimentPresets, ExperimentPreset } from '../../data/experimentPresets';
+import { experimentPresets } from '../../data/experimentPresets';
 
 interface HyperparameterPanelProps {
   hyperparameters: Hyperparameters;
@@ -21,7 +21,7 @@ export default function HyperparameterPanel({
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [stopInput, setStopInput] = useState('');
 
-  const updateParam = (key: keyof Hyperparameters, value: any) => {
+  const updateParam = <K extends keyof Hyperparameters>(key: K, value: Hyperparameters[K]) => {
     setHyperparameters({
       ...hyperparameters,
       [key]: value,

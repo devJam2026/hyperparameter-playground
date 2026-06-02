@@ -129,7 +129,7 @@ export function validateJsonSchema(
   isSchemaCompliant: boolean;
   missingFields: string[];
   accuracy: number;
-  parsedObject: any;
+  parsedObject: unknown;
 } {
   let cleaned = text.trim();
 
@@ -178,7 +178,7 @@ export function validateJsonSchema(
       accuracy,
       parsedObject: parsed,
     };
-  } catch (e) {
+  } catch {
     return {
       isValidJson: false,
       isSchemaCompliant: false,

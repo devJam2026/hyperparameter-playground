@@ -53,7 +53,7 @@ export function runSamplingPipeline(
   const tempProbabilities = softmax(logits, temperature);
 
   // Map to structured objects
-  let pipelineTokens: PipelineToken[] = inputs.map((item, index) => ({
+  const pipelineTokens: PipelineToken[] = inputs.map((item, index) => ({
     token: item.token,
     logit: item.logit,
     rawProbability: rawProbabilities[index],

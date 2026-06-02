@@ -11,13 +11,27 @@ export class OllamaProvider implements ModelProvider {
     // Ollama typically runs on localhost port 11434
     const endpoint = 'http://localhost:11434/api/chat';
 
-    const messages: any[] = [];
+    const messages: { role: string; content: string }[] = [];
     if (systemPrompt && systemPrompt.trim() !== '') {
       messages.push({ role: 'system', content: systemPrompt });
     }
     messages.push({ role: 'user', content: prompt });
 
-    const reqBody: any = {
+    const reqBody: {
+      model: string;
+      messages: { role: string; content: string }[];
+      stream: boolean;
+      options: {
+        temperature: number;
+        top_p: number;
+        num_predict: number;
+        top_k?: number;
+        frequency_penalty?: number;
+        presence_penalty?: number;
+        stop?: string[];
+        seed?: number;
+      };
+    } = {
       model: model, // e.g. llama3, mistral
       messages: messages,
       stream: false,
@@ -80,10 +94,10 @@ export class OllamaProvider implements ModelProvider {
         providerUsed: `Ollama (${model})`,
         costEstimate: 0, // Local running is free
       };
-    } catch (error: any) {
+    } catch (error) {
       console.error('Ollama generate call encountered an error:', error);
       // Re-throw a friendly error
-      if (error.message.includes('fetch failed') || error.message.includes('Failed to fetch')) {
+      if (error instanceof Error && (error.message.includes('fetch failed') || error.message.includes('Failed to fetch'))) {
         throw new Error('Could not connect to Ollama local server. Please ensure Ollama is installed and running at http://localhost:11434, and that CORS is enabled if accessing directly.');
       }
       throw error;

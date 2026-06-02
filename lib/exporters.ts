@@ -93,7 +93,7 @@ export function exportRunsToCSV(runs: GenerationRun[]) {
     'Output',
   ];
 
-  const escapeCSV = (val: any) => {
+  const escapeCSV = (val: unknown) => {
     if (val === null || val === undefined) return '';
     const str = String(val);
     if (str.includes(',') || str.includes('"') || str.includes('\n')) {

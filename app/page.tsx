@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Play, History, Sparkles, Loader, Trash2, Search, Sliders, AlertCircle, RefreshCw, Download } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Play, History, Sparkles, Loader, Trash2, Search, AlertCircle, Download } from 'lucide-react';
 import PromptInput from '../components/prompt/PromptInput';
 import HyperparameterPanel from '../components/controls/HyperparameterPanel';
 import OutputCard from '../components/output/OutputCard';
@@ -41,12 +41,7 @@ export default function PlaygroundPage() {
   const [selectedSchema, setSelectedSchema] = useState('feedback');
   const [customFields, setCustomFields] = useState('name, price, sentiment');
 
-  // Sync with localStorage on mount
-  useEffect(() => {
-    refreshHistory();
-  }, []);
-
-  const refreshHistory = () => {
+  const refreshHistory = useCallback(() => {
     const list = queryRuns({
       search: searchQuery,
       model: filterModel || undefined,
@@ -54,12 +49,14 @@ export default function PlaygroundPage() {
     });
     setHistoryRuns(list);
     setUniqueModels(Array.from(new Set(getRuns().map((r) => r.model))));
-  };
-
-  // Re-run history queries when filters change
-  useEffect(() => {
-    refreshHistory();
   }, [searchQuery, filterModel, onlyFavorites]);
+
+  // Sync with localStorage on mount and when filters change
+  useEffect(() => {
+    setTimeout(() => {
+      refreshHistory();
+    }, 0);
+  }, [refreshHistory]);
 
   const handleGenerate = async () => {
     if (!prompt.trim()) return;
@@ -162,9 +159,9 @@ export default function PlaygroundPage() {
       saveRun(run);
       setActiveRun(run);
       refreshHistory();
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
-      setErrorMsg(err.message || 'An unexpected execution error occurred.');
+      setErrorMsg(err instanceof Error ? err.message : 'An unexpected execution error occurred.');
     } finally {
       setIsLoading(false);
     }
@@ -343,7 +340,7 @@ export default function PlaygroundPage() {
                 </div>
                 <p className="text-xs font-bold text-slate-400">Playground Sandbox Empty</p>
                 <p className="text-[10px] text-slate-500 max-w-xs text-center leading-relaxed">
-                  Click **"Run Generation"** on the header panel to execute completions using your parameters.
+                  Click **&quot;Run Generation&quot;** on the header panel to execute completions using your parameters.
                 </p>
               </div>
             )}
@@ -459,7 +456,7 @@ export default function PlaygroundPage() {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-455 text-slate-400 line-clamp-1 leading-normal italic">
-                      "{run.prompt}"
+                      &ldquo;{run.prompt}&rdquo;
                     </p>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] font-bold text-slate-500 font-mono">
                       <span className="text-indigo-400/90 font-semibold">{run.model}</span>

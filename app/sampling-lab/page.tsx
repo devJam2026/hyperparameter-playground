@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Layers, HelpCircle, ChevronRight, ChevronLeft, RefreshCw, Dice5, Check, X, ArrowDown } from 'lucide-react';
-import { runSamplingPipeline, TokenInput, PipelineTrace, PipelineToken } from '../../lib/sampling';
+import React, { useState } from 'react';
+import { Layers, ChevronRight, ChevronLeft, RefreshCw, Dice5, Check, X } from 'lucide-react';
+import { runSamplingPipeline, TokenInput } from '../../lib/sampling';
 
 export default function SamplingLabPage() {
   const [tokensData, setTokensData] = useState<TokenInput[]>([
@@ -19,19 +19,11 @@ export default function SamplingLabPage() {
   const [topP, setTopP] = useState(0.8);
   const [activeStep, setActiveStep] = useState(1);
   
-  // Pipeline trace results
-  const [trace, setTrace] = useState<PipelineTrace | null>(null);
   const [isSampling, setIsSampling] = useState(false);
   const [sampledToken, setSampledToken] = useState<string | null>(null);
 
-  useEffect(() => {
-    runPipeline();
-  }, [tokensData, temperature, topK, topP]);
-
-  const runPipeline = () => {
-    const res = runSamplingPipeline(tokensData, temperature, topK, topP);
-    setTrace(res);
-  };
+  // Pipeline trace results (dynamically derived on render to prevent useEffect synchronization loops)
+  const trace = runSamplingPipeline(tokensData, temperature, topK, topP);
 
   const handleNextStep = () => {
     if (activeStep < 6) setActiveStep(activeStep + 1);
@@ -199,12 +191,12 @@ export default function SamplingLabPage() {
                   <div>
                     <p className="text-[8px] font-bold text-slate-500 uppercase tracking-widest">Chosen Next Token</p>
                     <p className="text-sm font-extrabold text-indigo-400 font-sans uppercase animate-pulse mt-0.5">
-                      "{sampledToken}"
+                      &ldquo;{sampledToken}&rdquo;
                     </p>
                   </div>
                 ) : (
                   <p className="text-[9px] text-slate-500 font-semibold leading-normal max-w-[180px]">
-                    Click **"Execute Sampling"** to run a dynamic roll on the finalized pipeline distribution!
+                    Click **&quot;Execute Sampling&quot;** to run a dynamic roll on the finalized pipeline distribution!
                   </p>
                 )}
               </div>
@@ -316,7 +308,7 @@ export default function SamplingLabPage() {
                       >
                         {/* Token name */}
                         <span className="col-span-3 text-xs font-bold text-slate-300 pl-1 font-mono">
-                          "{t.token}"
+                          &ldquo;{t.token}&rdquo;
                           {activeStep === 5 && t.topKKept && (
                             <span className="block text-[8px] text-slate-500 font-semibold uppercase mt-0.5">
                               Rank {t.topKRank} • Cum: {(t.cumulativeProbability * 100).toFixed(0)}%

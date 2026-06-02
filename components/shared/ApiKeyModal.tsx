@@ -6,21 +6,31 @@ import Link from 'next/link';
 
 export default function ApiKeyModal() {
   const [isOpen, setIsOpen] = useState(false);
-  const [geminiKey, setGeminiKey] = useState('');
-  const [openaiKey, setOpenaiKey] = useState('');
+  const [geminiKey, setGeminiKey] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('gemini_api_key') || '';
+    }
+    return '';
+  });
+  const [openaiKey, setOpenaiKey] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('openai_api_key') || '';
+    }
+    return '';
+  });
   const [showGemini, setShowGemini] = useState(false);
   const [showOpenai, setShowOpenai] = useState(false);
   const [saveStatus, setSaveStatus] = useState(false);
 
-  // Load keys on mount
+  // Listen to global settings events
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setGeminiKey(localStorage.getItem('gemini_api_key') || '');
-      setOpenaiKey(localStorage.getItem('openai_api_key') || '');
-    }
-
-    // Listen to global open event
-    const handleOpen = () => setIsOpen(true);
+    const handleOpen = () => {
+      if (typeof window !== 'undefined') {
+        setGeminiKey(localStorage.getItem('gemini_api_key') || '');
+        setOpenaiKey(localStorage.getItem('openai_api_key') || '');
+      }
+      setIsOpen(true);
+    };
     window.addEventListener('open_api_settings', handleOpen);
     
     return () => {

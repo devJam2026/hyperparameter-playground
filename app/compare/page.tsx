@@ -5,11 +5,7 @@ import {
   Columns,
   ArrowLeft,
   Trash2,
-  HelpCircle,
   FileText,
-  Clock,
-  Star,
-  DollarSign,
   Play,
   Loader,
   CheckCircle,
@@ -19,7 +15,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { GenerationRun } from '../../types/generation';
-import { jsonSchemas } from '../../data/jsonSchemas';
 import { computeRepetitionScore, computeDiversityScore, computeReadabilityScore } from '../../lib/evaluator';
 
 export default function ComparePage() {
@@ -191,13 +186,13 @@ export default function ComparePage() {
           }
         }
 
-      } catch (err: any) {
+      } catch (err) {
         setTournamentResults((prev) => ({
           ...prev,
           [modelId]: {
             loading: false,
             output: '',
-            error: err.message || 'Generation failed.'
+            error: err instanceof Error ? err.message : 'Generation failed.'
           }
         }));
       }
@@ -329,7 +324,7 @@ export default function ComparePage() {
                     <div className="space-y-1 bg-slate-950/30 p-2.5 rounded-lg border border-white/2 text-left">
                       <p className="text-[8px] font-bold text-slate-505 uppercase tracking-widest">Prompt Preview</p>
                       <p className="text-[10px] text-slate-400 line-clamp-2 leading-normal italic">
-                        "{run.prompt}"
+                        &ldquo;{run.prompt}&rdquo;
                       </p>
                     </div>
 

@@ -17,13 +17,23 @@ export class OpenAIProvider implements ModelProvider {
     const endpoint = 'https://api.openai.com/v1/chat/completions';
 
     // Map system instruction and user prompts
-    const messages: any[] = [];
+    const messages: { role: string; content: string }[] = [];
     if (systemPrompt && systemPrompt.trim() !== '') {
       messages.push({ role: 'system', content: systemPrompt });
     }
     messages.push({ role: 'user', content: prompt });
 
-    const reqBody: any = {
+    const reqBody: {
+      model: string;
+      messages: { role: string; content: string }[];
+      temperature: number;
+      top_p: number;
+      max_tokens: number;
+      frequency_penalty?: number;
+      presence_penalty?: number;
+      stop?: string[];
+      seed?: number;
+    } = {
       model: model, // e.g. gpt-4o-mini
       messages: messages,
       temperature: hyperparameters.temperature,
@@ -98,7 +108,7 @@ export class OpenAIProvider implements ModelProvider {
         providerUsed: 'OpenAI',
         costEstimate: Number(costEstimate.toFixed(6)),
       };
-    } catch (error: any) {
+    } catch (error) {
       console.error('OpenAI generate call encountered an error:', error);
       throw error;
     }

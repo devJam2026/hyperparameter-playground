@@ -5,7 +5,6 @@ export class MockProvider implements ModelProvider {
   name = 'Mock Local Simulator';
 
   async generate(input: GenerateInput): Promise<GenerateOutput> {
-    const startTime = Date.now();
     const { prompt, systemPrompt, model, hyperparameters } = input;
     const { temperature = 0.7, maxTokens = 250, topP = 1.0 } = hyperparameters;
 

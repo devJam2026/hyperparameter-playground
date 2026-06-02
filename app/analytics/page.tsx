@@ -10,24 +10,16 @@ import {
   Tooltip,
   ResponsiveContainer,
   AreaChart,
-  Area,
-  LineChart,
-  Line,
-  Legend
+  Area
 } from 'recharts';
 import {
   TrendingUp,
   Clock,
   DollarSign,
-  Cpu,
   Star,
   Layers,
-  ChevronRight,
   Search,
-  Trash2,
-  AlertCircle,
-  HelpCircle,
-  FileText
+  Trash2
 } from 'lucide-react';
 import Link from 'next/link';
 import { GenerationRun } from '../../types/generation';
@@ -37,15 +29,17 @@ export default function AnalyticsPage() {
   const [runs, setRuns] = useState<GenerationRun[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    loadRuns();
-  }, []);
-
   const loadRuns = () => {
     if (typeof window !== 'undefined') {
       setRuns(getRuns());
     }
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      loadRuns();
+    }, 0);
+  }, []);
 
   const handleDeleteRun = (id: string) => {
     if (confirm('Are you sure you want to delete this run from history?')) {
@@ -63,7 +57,6 @@ export default function AnalyticsPage() {
 
   // Compute aggregate statistics
   const totalRuns = runs.length;
-  const totalTokens = runs.reduce((sum, r) => sum + (r.response.usage?.totalTokens || 0), 0);
   const totalCost = runs.reduce((sum, r) => sum + (r.response.costEstimate || 0), 0);
   
   const avgLatency = totalRuns > 0
@@ -72,10 +65,6 @@ export default function AnalyticsPage() {
 
   const avgDiversity = totalRuns > 0 && runs.some(r => r.evaluation)
     ? Math.round(runs.reduce((sum, r) => sum + (r.evaluation?.diversityScore || 0), 0) / runs.filter(r => r.evaluation).length)
-    : 0;
-
-  const avgRepetition = totalRuns > 0 && runs.some(r => r.evaluation)
-    ? Math.round(runs.reduce((sum, r) => sum + (r.evaluation?.repetitionScore || 0), 0) / runs.filter(r => r.evaluation).length)
     : 0;
 
   // Chart Data 1: Timeline of Latency and Cost

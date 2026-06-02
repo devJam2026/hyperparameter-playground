@@ -42,7 +42,7 @@ export async function generateCompletion(input: GenerateInput): Promise<Generate
   const provider = getProviderForModel(input.model);
   
   // If the model is an Ollama local model, make sure we clean up the model name prefix if present
-  let cleanInput = { ...input };
+  const cleanInput = { ...input };
   if (provider.id === 'ollama' && input.model.startsWith('ollama-')) {
     cleanInput.model = input.model.replace('ollama-', '');
   }

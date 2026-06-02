@@ -68,7 +68,7 @@ export default function OutputCard({
   });
 
   // Try parsing structured output preview if active
-  let jsonPreview: any = null;
+  let jsonPreview: Record<string, unknown> | null = null;
   if (run.structured && run.structured.isValidJson) {
     try {
       let cleaned = run.response.output.trim();
@@ -78,7 +78,7 @@ export default function OutputCard({
         cleaned = cleaned.trim();
       }
       jsonPreview = JSON.parse(cleaned);
-    } catch (e) {
+    } catch {
       jsonPreview = null;
     }
   }

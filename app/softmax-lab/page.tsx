@@ -27,18 +27,17 @@ export default function SoftmaxLabPage() {
   const [sampledToken, setSampledToken] = useState<string | null>(null);
   const [randomRoll, setRandomRoll] = useState<number | null>(null);
 
-  // Softmax results
-  const [rawProbabilities, setRawProbabilities] = useState<number[]>([]);
-  const [tempProbabilities, setTempProbabilities] = useState<number[]>([]);
+  // Recalculate softmax probabilities dynamically on render to prevent useEffect render-bound state synchronization loops
+  const logitsValues = tokens.map((t) => t.logit);
+  const rawProbabilities = softmax(logitsValues, 1.0);
+  const tempProbabilities = softmax(logitsValues, temperature);
 
-  // Recalculate softmax probabilities whenever tokens or temperature change
+  // Clear last sampled token when logits or temperature change to prevent sync lag
   useEffect(() => {
-    const logits = tokens.map((t) => t.logit);
-    setRawProbabilities(softmax(logits, 1.0));
-    setTempProbabilities(softmax(logits, temperature));
-    // Clear last sampled token when logits scale change to prevent sync lag
-    setSampledToken(null);
-    setRandomRoll(null);
+    setTimeout(() => {
+      setSampledToken(null);
+      setRandomRoll(null);
+    }, 0);
   }, [tokens, temperature]);
 
   const handleAddToken = (e: React.FormEvent) => {
@@ -196,7 +195,7 @@ export default function SoftmaxLabPage() {
                     >
                       {/* Token string input */}
                       <span className="col-span-5 text-xs text-slate-300 font-bold px-2 truncate">
-                        "{item.token}"
+                        &quot;{item.token}&quot;
                       </span>
 
                       {/* Logit Number input */}
@@ -340,7 +339,7 @@ export default function SoftmaxLabPage() {
                   <div className="space-y-1">
                     <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Selected Token (Sampled)</p>
                     <p className="text-base font-extrabold text-indigo-400 font-sans uppercase animate-pulse border border-indigo-500/20 px-4 py-1.5 rounded-lg bg-indigo-500/5 shadow-inner">
-                      "{sampledToken}"
+                      &quot;{sampledToken}&quot;
                     </p>
                     {randomRoll !== null && (
                       <p className="text-[8px] text-slate-500 font-mono font-medium">
@@ -353,7 +352,7 @@ export default function SoftmaxLabPage() {
                     <Dice5 className="h-5 w-5 mx-auto opacity-30 animate-bounce" />
                     <p className="text-[9px] font-bold uppercase tracking-widest leading-normal">Ready to Sample</p>
                     <p className="text-[8px] max-w-[160px] mx-auto text-slate-600">
-                      Click the **"Sample Next Token"** button to simulate random selection weighted by adjusted probability.
+                      Click the **&quot;Sample Next Token&quot;** button to simulate random selection weighted by adjusted probability.
                     </p>
                   </div>
                 )}

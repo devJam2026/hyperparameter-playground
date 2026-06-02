@@ -7,7 +7,6 @@ import {
   Sparkles,
   Terminal,
   HelpCircle,
-  TrendingUp,
   Coins,
   ChevronDown,
   ChevronUp,
@@ -19,7 +18,6 @@ import {
   RefreshCw,
   Award
 } from 'lucide-react';
-import Link from 'next/link';
 
 export default function LearningPage() {
   const [activeTab, setActiveTab] = useState<'drill' | 'simulator' | 'tokenizer'>('drill');
@@ -35,9 +33,12 @@ export default function LearningPage() {
       const saved = localStorage.getItem('hyperplayground_mastery');
       if (saved) {
         try {
-          setCardMastery(JSON.parse(saved));
-        } catch (e) {
-          console.error('Failed to load card mastery from local storage:', e);
+          const parsed = JSON.parse(saved);
+          setTimeout(() => {
+            setCardMastery(parsed);
+          }, 0);
+        } catch {
+          console.error('Failed to load card mastery from local storage:');
         }
       }
     }
@@ -139,7 +140,7 @@ export default function LearningPage() {
     }
 
     // 3. Create pipeline items and sort descending by adjusted probability
-    let pipelineItems = logits.map((logit, idx) => ({
+    const pipelineItems = logits.map((logit, idx) => ({
       name: tokenNames[idx],
       logit: logit,
       rawProb: rawProbs[idx],
@@ -696,7 +697,7 @@ export default function LearningPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {simResults.map((item, idx) => {
+                    {simResults.map((item) => {
                       const isPruned = !item.topKKept || !item.topPKept;
 
                       return (
@@ -803,13 +804,13 @@ export default function LearningPage() {
                 </p>
                 <div className="text-[9.5px] text-slate-400 space-y-1.5 leading-relaxed font-mono pl-1">
                   <p>
-                    * **Logits** adjusted via temperature: $z\' = z / T$ ={' '}
+                    * **Logits** adjusted via temperature: $z&apos; = z / T$ ={' '}
                     <span className="text-slate-300">
                       [{logits.map(z => (z / simTemp).toFixed(1)).join(', ')}]
                     </span>
                   </p>
                   <p>
-                    * **Numerical subtraction** for exponent stability ($z\' - \max(z\')$):{' '}
+                    * **Numerical subtraction** for exponent stability ($z&apos; - \max(z&apos;)$):{' '}
                     <span className="text-slate-300">
                       [{logits.map(z => (z / simTemp - Math.max(...logits.map(l => l / simTemp))).toFixed(1)).join(', ')}]
                     </span>
@@ -938,7 +939,7 @@ export default function LearningPage() {
                   <span>Why does this compression gap exist?</span>
                 </p>
                 <p className="text-[9.5px]">
-                  * **BPE vocabularies** group frequent character clusters into single tokens, collapsing words like "Hyperparameter" from 14 chars down to just 3 tokens!
+                  * **BPE vocabularies** group frequent character clusters into single tokens, collapsing words like &ldquo;Hyperparameter&rdquo; from 14 chars down to just 3 tokens!
                 </p>
                 <p className="text-[9.5px]">
                   * **Llama** uses a specialized tokenizer that treats spaces as unique prefix byte blocks, creating a denser character-to-token ratio, yielding higher token counts for identical prose blocks.

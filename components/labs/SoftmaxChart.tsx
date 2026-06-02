@@ -15,22 +15,33 @@ interface SoftmaxChartProps {
   temperature: number;
 }
 
-export default function SoftmaxChart({ data, temperature }: SoftmaxChartProps) {
-  // Custom tooltip styling
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-[#091122]/95 border border-white/10 p-3 rounded-lg shadow-xl text-xs space-y-1.5 backdrop-blur-md">
-          <p className="font-bold text-slate-200 uppercase tracking-wider">Token: "{label}"</p>
-          <p className="text-slate-400">Logit Value: <span className="font-mono text-slate-200 font-bold">{payload[0].payload.logit}</span></p>
-          <p className="text-indigo-400 font-semibold">Original Prob: <span className="font-mono font-bold">{payload[0].value.toFixed(1)}%</span></p>
-          <p className="text-fuchsia-400 font-semibold">T = {temperature} Prob: <span className="font-mono font-bold">{payload[1].value.toFixed(1)}%</span></p>
-        </div>
-      );
-    }
-    return null;
-  };
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value: number;
+    payload: {
+      logit: number;
+    };
+  }>;
+  label?: string;
+  temperature: number;
+}
 
+const CustomTooltip = ({ active, payload, label, temperature }: CustomTooltipProps) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-[#091122]/95 border border-white/10 p-3 rounded-lg shadow-xl text-xs space-y-1.5 backdrop-blur-md">
+        <p className="font-bold text-slate-200 uppercase tracking-wider">Token: &quot;{label}&quot;</p>
+        <p className="text-slate-400">Logit Value: <span className="font-mono text-slate-200 font-bold">{payload[0].payload.logit}</span></p>
+        <p className="text-indigo-400 font-semibold">Original Prob: <span className="font-mono font-bold">{payload[0].value.toFixed(1)}%</span></p>
+        <p className="text-fuchsia-400 font-semibold">T = {temperature} Prob: <span className="font-mono font-bold">{payload[1].value.toFixed(1)}%</span></p>
+      </div>
+    );
+  }
+  return null;
+};
+
+export default function SoftmaxChart({ data, temperature }: SoftmaxChartProps) {
   return (
     <div className="w-full h-80 bg-slate-950/45 p-4 rounded-xl border border-slate-900 shadow-inner">
       <ResponsiveContainer width="100%" height="100%">
@@ -58,7 +69,7 @@ export default function SoftmaxChart({ data, temperature }: SoftmaxChartProps) {
             tickFormatter={(value) => `${value}%`}
             tick={{ fill: '#64748b' }}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.01)' }} />
+          <Tooltip content={<CustomTooltip temperature={temperature} />} cursor={{ fill: 'rgba(255,255,255,0.01)' }} />
           <Legend
             verticalAlign="top"
             height={36}

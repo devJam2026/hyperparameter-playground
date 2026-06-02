@@ -3,6 +3,7 @@
 import React from 'react';
 import { Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 
 export default function Header() {
   const pathname = usePathname();
@@ -31,10 +32,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full glass-panel rounded-none border-t-0 border-x-0 bg-[#020617]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-white/5">
       <div className="flex items-center space-x-3">
-        <img
+        <Image
           src="/logo.png"
           alt="Logo"
-          className="h-16 w-16 object-contain flex-shrink-0"
+          width={64}
+          height={64}
+          className="object-contain flex-shrink-0"
         />
         <div>
           <h1 className="text-lg font-bold bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
